@@ -1,9 +1,14 @@
-FROM nginx:alpine
+FROM node:20-bookworm-slim
 
-# Copy the simulator HTML file as Nginx's default index page
-COPY aventador-sim.html /usr/share/nginx/html/index.html
+WORKDIR /app
 
-# Expose HTTP port
-EXPOSE 80
+COPY package.json ./
+RUN npm install --omit=dev
 
-CMD ["nginx", "-g", "daemon off;"]
+COPY server.js ./
+COPY public ./public
+
+ENV PORT=8080
+EXPOSE 8080
+
+CMD ["node", "server.js"]
